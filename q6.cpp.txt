@@ -1,0 +1,30 @@
+
+#include <iostream>
+using namespace std;
+
+int slots = 10;  // Global variable
+
+void issueTicket()
+{
+    int slots = 3;       // Local variable
+    static int tickets = 0;  // Static variable
+
+    tickets++;
+    slots++;
+
+    cout << "local " << slots
+         << ", global " << ::slots
+         << ", ticket " << tickets << endl;
+}
+
+int main()
+{
+    issueTicket();
+    issueTicket();
+
+    slots += 5;
+
+    cout << "main " << slots << endl;
+
+    return 0;
+}

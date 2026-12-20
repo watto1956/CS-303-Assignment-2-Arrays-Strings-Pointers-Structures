@@ -1,0 +1,71 @@
+
+#include <iostream>
+#include <cassert>
+using namespace std;
+
+// Function 1: Average of two int marks
+double average(int a, int b)
+{
+    return (a + b) / 2.0;
+}
+
+// Function 2: Average of three int marks
+double average(int a, int b, int c)
+{
+    return (a + b + c) / 3.0;
+}
+
+// Function 3: Average of two double marks
+double average(double a, double b)
+{
+    return (a + b) / 2.0;
+}
+
+// Function 4: Find lowest and highest
+void minMax(int a, int b, int c,
+            int &lowest, int &highest)
+{
+    lowest = a;
+    highest = a;
+
+    if (b < lowest)
+        lowest = b;
+
+    if (c < lowest)
+        lowest = c;
+
+    if (b > highest)
+        highest = b;
+
+    if (c > highest)
+        highest = c;
+}
+
+int main()
+{
+    // Testing using assert
+    assert(average(70, 80) == 75);
+    assert(average(60, 70, 80) == 70);
+    assert(average(2.5, 3.5) == 3);
+
+    int lowest, highest;
+
+    minMax(70, 92, 85, lowest, highest);
+
+    assert(lowest == 70);
+    assert(highest == 92);
+
+    cout << "Average of two marks: "
+         << average(70, 80) << endl;
+
+    cout << "Average of three marks: "
+         << average(60, 70, 80) << endl;
+
+    cout << "Average of decimal marks: "
+         << average(2.5, 3.5) << endl;
+
+    cout << "Lowest marks: " << lowest << endl;
+    cout << "Highest marks: " << highest << endl;
+
+    return 0;
+}
